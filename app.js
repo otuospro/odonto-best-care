@@ -258,6 +258,37 @@
   }));
   /* fim escolhido */
 
+  /* ── Tratamento em foco: a marcação passa de cartão em cartão conforme a rolagem ── */
+  const grade = document.querySelector(".trats-grade");
+  if (grade) {
+    let emFoco = null, pedido = 0;
+    const focar = () => {
+      pedido = 0;
+      const base = grade.offsetParent.getBoundingClientRect().top;
+      const linha = innerHeight * 0.54 - base; // um pouco abaixo do meio, por causa do topo fixo
+      const linhas = [...new Set(cartoes.map((c) => c.offsetTop))];
+      const fim = grade.offsetTop + grade.offsetHeight;
+      let novo = null;
+      if (linha >= linhas[0] && linha < fim) {
+        const i = linhas.findLastIndex ? linhas.findLastIndex((t) => linha >= t) : linhas.filter((t) => linha >= t).length - 1;
+        const fila = cartoes.filter((c) => c.offsetTop === linhas[i]);
+        const altura = (linhas[i + 1] ?? fim) - linhas[i];
+        novo = fila[Math.min(fila.length - 1, Math.floor(((linha - linhas[i]) / altura) * fila.length))];
+      }
+      if (novo === emFoco) return;
+      emFoco && emFoco.classList.remove("em-foco");
+      novo && novo.classList.add("em-foco");
+      emFoco = novo;
+    };
+    const pedir = () => { pedido = pedido || requestAnimationFrame(focar); };
+    // Rolando, quem manda é a rolagem; mexendo o mouse, quem manda é o mouse. Nunca dois marcados por isso
+    addEventListener("scroll", () => { grade.classList.remove("com-mouse"); pedir(); }, { passive: true });
+    addEventListener("resize", pedir);
+    grade.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) grade.classList.add("com-mouse"); });
+    grade.addEventListener("pointerleave", () => grade.classList.remove("com-mouse"));
+    focar();
+  }
+
   const resp = document.querySelector("[data-responsavel]");
   if (resp && S.responsavel) { resp.textContent = S.responsavel; resp.hidden = false; }
 

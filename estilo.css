@@ -446,7 +446,7 @@ h3 { font-size: clamp(25px, 2.2vw, 34px); }
 .trats-topo h2 { font-size: clamp(34px, 4.2vw, 62px); margin-bottom: .35em; }
 .trats-topo p { text-wrap: balance; max-width: 52ch; margin: 0 auto; font-size: clamp(17px, 1.25vw, 19px); }
 .trats-grade { list-style: none; max-width: var(--largura); margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
-.trat { position: relative; background: #fff; border-radius: 30px; padding: 32px 32px 22px; box-shadow: 0 10px 40px rgb(36 80 45 / .05); transition: translate .5s var(--ease), box-shadow .5s var(--ease); }
+.trat { position: relative; background: #fff; border-radius: 30px; padding: 32px 32px 22px; box-shadow: 0 0 0 0 rgb(109 187 56 / 0), 0 10px 40px rgb(36 80 45 / .05); transition: translate .5s var(--ease), box-shadow .5s var(--ease); }
 .trat-icone { width: 92px; height: 92px; margin-bottom: 20px; object-fit: contain; object-position: left center; }
 .trat h3 { font-size: clamp(23px, 1.85vw, 28px); margin-bottom: .4em; }
 .trat p { font-size: 16px; line-height: 1.6; margin-bottom: 16px; }
@@ -456,9 +456,11 @@ h3 { font-size: clamp(25px, 2.2vw, 34px); }
 .trat button:focus-visible::before { outline: 3px solid var(--texto); outline-offset: 5px; }
 .trat a { position: relative; z-index: 1; display: inline-block; padding-top: 6px; font-weight: 600; font-size: 15.5px; color: var(--texto); text-decoration: none; }
 .trat a::after { content: ""; display: block; width: 128px; height: 13px; margin-top: 3px; background: url(assets/sorriso.png) center / 100% 100% no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .6s var(--ease); }
-.trat:hover { translate: 0 -6px; box-shadow: 0 22px 54px rgb(36 80 45 / .11); }
-.trat:hover, .trat.escolhido { box-shadow: 0 0 0 3px #6DBB38, 0 22px 54px rgb(36 80 45 / .13); }
-.trat:hover a::after, .trat.escolhido a::after, .trat a:focus-visible::after { clip-path: inset(0); }
+.com-mouse .trat:hover, .trats-grade:not(.com-mouse) .em-foco { translate: 0 -6px; }
+.trat-icone { transition: scale .6s var(--ease); transform-origin: left center; }
+.com-mouse .trat:hover .trat-icone, .trats-grade:not(.com-mouse) .em-foco .trat-icone { scale: 1.07; }
+.com-mouse .trat:hover, .trats-grade:not(.com-mouse) .em-foco, .trat.escolhido { box-shadow: 0 0 0 3px #6DBB38, 0 22px 54px rgb(36 80 45 / .13); }
+.com-mouse .trat:hover a::after, .trats-grade:not(.com-mouse) .em-foco a::after, .trat.escolhido a::after, .trat a:focus-visible::after { clip-path: inset(0); }
 .trats-fim { text-align: center; margin-top: 56px; }
 .trats-fim .botao { background: var(--texto); color: #fff; }
 .trats-onda { position: absolute; z-index: -1; left: 0; bottom: -1px; width: 100%; height: 120px; }
