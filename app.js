@@ -1,7 +1,7 @@
 (() => {
   const S = window.SITE || {};
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const celular = matchMedia("(max-width: 760px)").matches;
+  const celular = matchMedia("(max-width: 860px)").matches;
 
 
   /* ── Rolagem que toca o vídeo ─────────────────────────────────────────── */
@@ -13,6 +13,9 @@
     const padrao = celular ? S.frames.mobile : S.frames.desktop;
     const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
+    const retrato = matchMedia("(max-width: 860px) and (orientation: portrait)"); // celular em pé
+    const dente = cine.querySelector(".dente");
+    const ABRE = 0.07; // no celular, o começo da rolagem só apaga o dente do fundo; depois o filme anda
     const momentos = [...cine.querySelectorAll(".momento")];
     let alvo = 0, atual = 0, desenhado = -1;
 
@@ -59,7 +62,12 @@
       const cw = canvas.width, ch = canvas.height;
       const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // "cover"
       const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
-      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      // Celular em pé: a bolha começa à esquerda (dente ao fundo), vai ao centro, e no fim o corte abre espaço para a folha
+      const curva = (de, ate) => { const t = Math.min(1, Math.max(0, (j / (total - 1) - de) / (ate - de))); return t * t * (3 - 2 * t); };
+      const foco = retrato.matches ? 0.5 + 0.07 * (1 - curva(0, 0.15)) + 0.1 * curva(0.62, 0.78) : 0.5;
+      const x = Math.min(0, Math.max(cw - w, cw / 2 - w * foco));
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, x, (ch - h) / 2, w, h);
       desenhado = j;
     }
 
@@ -71,17 +79,19 @@
 
     const atualizarMomentos = (p) => {
       for (const m of momentos) {
-        const de = parseFloat(m.dataset.de || 0), ate = parseFloat(m.dataset.ate || 1);
+        const de = parseFloat(m.dataset.de || 0), ate = parseFloat((celular && m.dataset.ateCelular) || m.dataset.ate || 1);
         m.classList.toggle("ativo", p >= de && (p < ate || (ate >= 1 && p >= 1)));
       }
       cine.classList.toggle("andou", p > 0.02);
     };
 
     const quadro = () => {
-      alvo = progresso() * (total - 1);
+      const p = progresso();
+      alvo = (retrato.matches ? Math.max(0, (p - ABRE) / (1 - ABRE)) : p) * (total - 1);
       atual += (alvo - atual) * (reduzir ? 1 : 0.18); // suaviza: sensação de filme, não de slide
       if (Math.abs(alvo - atual) < 0.05) atual = alvo;
       desenhar(Math.round(atual));
+      if (dente && retrato.matches) dente.style.setProperty("--some", atual >= 0.5 ? 0 : Math.max(0, 1 - p / ABRE).toFixed(3));
       atualizarMomentos(atual / (total - 1));
       requestAnimationFrame(quadro);
     };
@@ -119,6 +129,22 @@
   if (formEl) new IntersectionObserver(([e]) => { formNaTela = e.isIntersecting; aoRolar(); }).observe(formEl);
   addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
+
+  /* ── Menu do celular ──────────────────────────────────────────────────── */
+  const botaoMenu = document.querySelector(".menu-botao");
+  if (topo && botaoMenu) {
+    const abrir = (sim) => {
+      topo.classList.toggle("aberto", sim);
+      botaoMenu.setAttribute("aria-expanded", sim);
+      botaoMenu.setAttribute("aria-label", sim ? "Fechar menu" : "Abrir menu");
+    };
+    botaoMenu.addEventListener("click", () => abrir(!topo.classList.contains("aberto")));
+    topo.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => abrir(false)));
+    document.addEventListener("click", (e) => { if (e.target === topo || !topo.contains(e.target)) abrir(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && topo.classList.contains("aberto")) { abrir(false); botaoMenu.focus(); }
+    });
+  }
 
   // O sorriso do menu acompanha a seção que está na tela
   const links = [...document.querySelectorAll('.menu a:not(.menu-cta)')];

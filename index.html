@@ -12,7 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp">
+  <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp" media="(min-width: 860.02px)">
+  <link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 860px)">
   <link rel="icon" href="assets/sorriso.png">
   <link rel="stylesheet" href="estilo.css">
 </head>
@@ -26,9 +27,18 @@
   </svg>
   <a href="#inicio" class="marca"><img src="assets/logo.png" alt="Odonto Best Care" class="marca-logo" width="900" height="280"></a>
   <nav class="menu" aria-label="Seções">
-    <a href="#sobre">Quem somos</a>
-    <a href="#tratamentos">Tratamentos</a>
-    <a href="#local">Onde estamos</a>
+    <button type="button" class="menu-botao" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menu">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8C10 6 17 10 24 8"/><path d="M4 14.500C10 12.500 17 16.500 24 14.500"/><path d="M4 21C10 19 17 23 24 21"/></svg>
+    </button>
+    <div class="menu-links" id="menu-links">
+      <a href="#sobre">Quem somos</a>
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#local">Onde estamos</a>
+      <svg class="menu-onda" viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true">
+        <path class="onda-verde" d="M0 0H390V26C320 62 250 54 180 38C110 24 50 34 0 56Z"/>
+        <path class="onda-branca" d="M0 0H390V14C320 40 250 44 180 28C110 12 50 20 0 38Z"/>
+      </svg>
+    </div>
     <a href="#contato" class="menu-cta">Agendar</a>
   </nav>
 </header>
@@ -41,13 +51,13 @@
       <div class="cine-vinheta"></div>
 
       <img class="momento dente" data-de="0" data-ate="0.17" src="assets/dente.webp" alt="" width="1360" height="1320">
-      <div class="momento" data-de="0" data-ate="0.19">
+      <div class="momento" data-de="0" data-ate="0.19" data-ate-celular="0.37">
         <div class="painel painel--vidro">
           <h1 class="titulo-abertura">O cuidado que você <em>e sua família</em> merecem</h1>
           <img src="assets/sorriso.png" alt="" class="sorriso" width="700" height="135">
         </div>
       </div>
-      <div class="momento momento--direita" data-de="0.4" data-ate="0.68">
+      <div class="momento momento--direita" data-de="0.4" data-ate="0.68" data-ate-celular="0.77">
         <div class="painel painel--vidro">
           <p class="destaque">Da limpeza <em>ao implante,</em> em Planaltina-GO</p>
         </div>
@@ -101,7 +111,7 @@
     </header>
     <ul class="trats-grade">
       <li class="trat">
-        <span class="trat-icone" aria-hidden="true">💎</span>
+        <img class="trat-icone" src="assets/icones/lentes.webp" alt="" width="170" height="264" loading="lazy">
         <div>
           <h3><button type="button" aria-pressed="false">Lentes de contato dental</button></h3>
           <p>Lâminas finas em resina ou porcelana, aplicadas sobre os dentes para ajustar cor, formato e pequenos espaços.</p>
@@ -109,7 +119,7 @@
         </div>
       </li>
       <li class="trat">
-        <span class="trat-icone" aria-hidden="true">✨</span>
+        <img class="trat-icone" src="assets/icones/clareamento.webp" alt="" width="250" height="264" loading="lazy">
         <div>
           <h3><button type="button" aria-pressed="false">Clareamento dental</button></h3>
           <p>Clareia o tom dos dentes com gel específico, depois de uma avaliação e com acompanhamento do dentista.</p>
@@ -117,7 +127,7 @@
         </div>
       </li>
       <li class="trat">
-        <span class="trat-icone" aria-hidden="true">😬</span>
+        <img class="trat-icone" src="assets/icones/aparelho.webp" alt="" width="242" height="264" loading="lazy">
         <div>
           <h3><button type="button" aria-pressed="false">Aparelho ortodôntico</button></h3>
           <p>Corrige a posição dos dentes e a mordida, com manutenções periódicas na clínica.</p>
@@ -125,7 +135,7 @@
         </div>
       </li>
       <li class="trat">
-        <span class="trat-icone" aria-hidden="true">😁</span>
+        <img class="trat-icone" src="assets/icones/alinhador.webp" alt="" width="264" height="203" loading="lazy">
         <div>
           <h3><button type="button" aria-pressed="false">Alinhador invisível</button></h3>
           <p>Placas transparentes e removíveis que movimentam os dentes aos poucos. Você tira para comer e escovar.</p>
@@ -133,7 +143,7 @@
         </div>
       </li>
       <li class="trat">
-        <span class="trat-icone" aria-hidden="true">🦷</span>
+        <img class="trat-icone" src="assets/icones/implante.webp" alt="" width="139" height="264" loading="lazy">
         <div>
           <h3><button type="button" aria-pressed="false">Implante dentário</button></h3>
           <p>Um pino instalado no osso substitui a raiz do dente perdido e serve de base para a coroa.</p>
@@ -141,7 +151,7 @@
         </div>
       </li>
       <li class="trat">
-        <span class="trat-icone" aria-hidden="true">😊</span>
+        <img class="trat-icone" src="assets/icones/protese.webp" alt="" width="264" height="158" loading="lazy">
         <div>
           <h3><button type="button" aria-pressed="false">Prótese dentária</button></h3>
           <p>Repõe dentes perdidos ou muito desgastados, com peças fixas ou removíveis feitas sob medida.</p>
@@ -149,7 +159,7 @@
         </div>
       </li>
       <li class="trat">
-        <span class="trat-icone" aria-hidden="true">🩺</span>
+        <img class="trat-icone" src="assets/icones/reabilitacao.webp" alt="" width="212" height="264" loading="lazy">
         <div>
           <h3><button type="button" aria-pressed="false">Reabilitação oral</button></h3>
           <p>Trata cáries, dores e inflamações e recupera dentes danificados, para ajudar você a mastigar bem.</p>
@@ -157,7 +167,7 @@
         </div>
       </li>
       <li class="trat">
-        <span class="trat-icone" aria-hidden="true">🧼</span>
+        <img class="trat-icone" src="assets/icones/limpeza.webp" alt="" width="260" height="264" loading="lazy">
         <div>
           <h3><button type="button" aria-pressed="false">Limpeza e raspagem</button></h3>
           <p>Remove a placa e o tártaro que a escova não alcança e ajuda a prevenir cáries e problemas na gengiva.</p>
@@ -165,7 +175,7 @@
         </div>
       </li>
       <li class="trat">
-        <span class="trat-icone" aria-hidden="true">🌿</span>
+        <img class="trat-icone" src="assets/icones/harmonizacao.webp" alt="" width="172" height="264" loading="lazy">
         <div>
           <h3><button type="button" aria-pressed="false">Harmonização facial</button></h3>
           <p>Procedimentos estéticos para equilibrar os traços do rosto, planejados depois de uma avaliação individual.</p>
