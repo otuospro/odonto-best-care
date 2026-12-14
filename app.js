@@ -154,9 +154,13 @@
   }), { rootMargin: "-50% 0px -49% 0px" });
   links.forEach((l) => { const s = document.querySelector(l.hash); if (s) naTela.observe(s); });
 
-  // Sobre o rodapé escuro, o botão do WhatsApp fica claro
+  // Sobre o rodapé e as avaliações (fundo escuro), o botão do WhatsApp fica claro
   const rodape = document.querySelector(".rodape-info");
-  if (rodape && whats) new IntersectionObserver(([e]) => whats.classList.toggle("no-rodape", e.isIntersecting || e.boundingClientRect.top < 0)).observe(rodape);
+  const provas = document.querySelector(".provas .avaliacoes");
+  let noRodape = false, nasProvas = false;
+  const tingir = () => whats.classList.toggle("no-rodape", noRodape || nasProvas);
+  if (rodape && whats) new IntersectionObserver(([e]) => { noRodape = e.isIntersecting || e.boundingClientRect.top < 0; tingir(); }).observe(rodape);
+  if (provas && whats) new IntersectionObserver(([e]) => { nasProvas = e.isIntersecting; tingir(); }, { rootMargin: "-82% 0px 0px 0px" }).observe(provas);
 
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }

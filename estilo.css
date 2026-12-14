@@ -339,9 +339,9 @@ h3 { font-size: clamp(25px, 2.2vw, 34px); }
 .rodape :focus-visible { outline-color: var(--acento); }
 .rodape-sorriso { position: absolute; right: -6vw; bottom: 40px; width: min(78vw, 1150px); height: auto; opacity: .07; pointer-events: none; }
 .avaliacoes, .rodape-info, .rodape-fim { position: relative; max-width: var(--largura); margin-inline: auto; }
-.avaliacoes { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px 90px; align-items: center; padding-bottom: 90px; }
+.avaliacoes { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px 90px; align-items: center; }
 .nota h2 { font-size: clamp(32px, 3.2vw, 48px); margin-bottom: .1em; }
-.rodape .nota-numero { font: 400 clamp(120px, 14vw, 210px)/.95 var(--fonte-titulo); color: var(--acento); letter-spacing: -.04em; }
+.nota-numero { font: 400 clamp(120px, 14vw, 210px)/.95 var(--fonte-titulo); color: var(--acento); letter-spacing: -.04em; }
 .estrelas { display: flex; gap: 6px; margin: 10px 0 12px; }
 .estrelas svg { width: 30px; height: 30px; fill: var(--acento); }
 .link-sorriso { position: relative; display: inline-block; margin-top: 16px; padding-bottom: 18px; font: italic 400 25px/1.2 var(--fonte-titulo); }
@@ -364,7 +364,6 @@ h3 { font-size: clamp(25px, 2.2vw, 34px); }
 @media (max-width: 1000px) { .avaliacoes { grid-template-columns: 1fr; } .rodape-info { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 860px) {
   .rodape-onda { height: 110px; }
-  .avaliacoes { padding-bottom: 50px; }
   .falas { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 18px; scroll-padding-left: var(--gutter); scrollbar-color: var(--acento) transparent; scrollbar-width: thin; }
   .falas li, .falas li:nth-child(even) { flex: 0 0 78%; translate: none; scroll-snap-align: start; }
   .falas blockquote { font-size: 23px; }
@@ -612,3 +611,23 @@ h3 { font-size: clamp(25px, 2.2vw, 34px); }
   .faq-resposta { padding: 0 20px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .faq details::details-content, .faq summary::after { transition: none; } }
+
+/* Avaliações logo depois do antes e depois */
+.provas { --claro: #F2EAD8; --onda-topo: 170px; --onda-base: 130px; position: relative; color: var(--claro); padding: calc(var(--onda-topo) + 40px) var(--gutter) calc(var(--onda-base) + 70px); scroll-margin-top: -60px;
+  background: linear-gradient(to bottom, transparent calc(var(--onda-topo) - 2px), #1D4225 calc(var(--onda-topo) - 2px)); }
+.provas p { color: var(--claro); margin: 0; }
+.provas a { color: var(--claro); text-decoration: none; }
+.provas :focus-visible { outline-color: var(--acento); }
+.provas-onda { position: absolute; left: 0; width: 100%; pointer-events: none; }
+.provas-onda--topo { top: 0; height: var(--onda-topo); }
+.provas-onda--base { bottom: 0; height: var(--onda-base); }
+.provas-onda--base .onda-verde { opacity: .7; }
+.rodape { padding-top: 70px; }
+.sorrisos { padding-bottom: 30px; }
+.trats-onda-topo { position: absolute; z-index: -1; left: 0; top: -1px; width: 100%; height: 110px; }
+.duvidas { padding-bottom: 190px; isolation: isolate; }
+@media (max-width: 860px) {
+  .provas { --onda-topo: 110px; --onda-base: 90px; padding-bottom: calc(var(--onda-base) + 50px); }
+  .trats-onda-topo { height: 70px; }
+  .duvidas { padding-bottom: 130px; }
+}
