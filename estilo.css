@@ -571,6 +571,9 @@ h3 { font-size: clamp(25px, 2.2vw, 34px); }
 }
 .ad-tag--antes { left: 12px; }
 .ad-tag--depois { right: 12px; background: var(--texto); color: #fff; }
+.ad-tag { transition: opacity .3s, transform .3s; }
+.sem-antes .ad-tag--antes { opacity: 0; transform: translateX(-8px); }
+.sem-depois .ad-tag--depois { opacity: 0; transform: translateX(8px); }
 @media (max-width: 1000px) { .ad-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ad-grade .ad-quadro:nth-child(n) { transition-delay: 0s; } }
 @media (max-width: 760px) { .ad-topo { grid-template-columns: 1fr; margin-bottom: 40px; } }
 @media (max-width: 640px) { .sorrisos { padding: 80px var(--gutter) 90px; } .ad-grade { grid-template-columns: 1fr; } }

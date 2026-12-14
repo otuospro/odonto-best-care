@@ -255,6 +255,9 @@
       v = Math.max(0, Math.min(100, v));
       q.style.setProperty("--pos", v + "%");
       q.setAttribute("aria-valuenow", Math.round(v));
+      // Quando um lado quase some, a etiqueta dele some junto
+      q.classList.toggle("sem-antes", v < 20);
+      q.classList.toggle("sem-depois", v > 80);
     };
     const doPonteiro = (e) => { const r = q.getBoundingClientRect(); marcar(((e.clientX - r.left) / r.width) * 100); };
     let id = null;
