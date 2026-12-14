@@ -245,6 +245,30 @@
     });
   }
 
+  /* ── Antes e depois: arrastar, tocar ou usar as setas do teclado ──────── */
+  document.querySelectorAll(".ad-quadro").forEach((q) => {
+    const marcar = (v) => {
+      v = Math.max(0, Math.min(100, v));
+      q.style.setProperty("--pos", v + "%");
+      q.setAttribute("aria-valuenow", Math.round(v));
+    };
+    const doPonteiro = (e) => { const r = q.getBoundingClientRect(); marcar(((e.clientX - r.left) / r.width) * 100); };
+    let id = null;
+    q.addEventListener("pointerdown", (e) => {
+      id = e.pointerId; q.setPointerCapture(id); q.classList.add("arrastando"); doPonteiro(e);
+    });
+    q.addEventListener("pointermove", (e) => { if (e.pointerId === id) doPonteiro(e); });
+    const soltar = (e) => { if (e.pointerId === id) { id = null; q.classList.remove("arrastando"); } };
+    q.addEventListener("pointerup", soltar);
+    q.addEventListener("pointercancel", soltar);
+    q.addEventListener("keydown", (e) => {
+      const atual = Number(q.getAttribute("aria-valuenow"));
+      const passo = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, Home: -100, End: 100 }[e.key];
+      if (passo === undefined) return;
+      e.preventDefault(); marcar(atual + passo);
+    });
+  });
+
   /* ── Tratamento escolhido: clicar no cartão destaca com a borda ──────────── */
   const cartoes = [...document.querySelectorAll(".trat")];
   const agendar = document.querySelector(".trats-fim .botao");

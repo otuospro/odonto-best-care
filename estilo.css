@@ -536,3 +536,43 @@ h3 { font-size: clamp(25px, 2.2vw, 34px); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .revelar { opacity: 1; transform: none; }
 }
+
+/* ── Antes e depois: arraste sobre a foto para comparar ────────────────── */
+.sorrisos { position: relative; padding: 110px var(--gutter) 120px; scroll-margin-top: 10px; }
+.ad-topo { max-width: var(--largura); margin: 0 auto 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 70px; align-items: end; }
+.ad-topo h2 { margin: 0; font-size: clamp(36px, 4.6vw, 68px); }
+.ad-topo p { margin: 0; font-size: clamp(16px, 1.15vw, 18px); }
+.ad-dica { text-align: center; margin: 0 auto 40px; }
+.ad-dica p { margin: 14px 0 0; font-size: 14px; letter-spacing: .02em; }
+.ad-icone { display: inline-flex; align-items: center; gap: 6px; color: var(--texto); }
+.ad-seta { width: 22px; height: 44px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.ad-seta .cheio { fill: currentColor; stroke: none; }
+.ad-dedo { display: grid; place-items: center; width: 52px; height: 52px; background: var(--acento); color: var(--acento-texto); border-radius: 4px; }
+.ad-dedo svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; animation: ad-balanca .7s ease-in-out infinite alternate; }
+@keyframes ad-balanca { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+.ad-grade { max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ad-grade .ad-quadro:nth-child(3n+2) { transition-delay: .1s; }
+.ad-grade .ad-quadro:nth-child(3n) { transition-delay: .2s; }
+.ad-quadro {
+  --pos: 50%;
+  position: relative; aspect-ratio: 3 / 2; overflow: hidden; cursor: ew-resize; background: #e9dfcb;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.ad-quadro:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.ad-quadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ad-antes { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ad-quadro::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 1px; background: rgb(255 255 255 / .9); }
+.ad-alca { position: absolute; z-index: 2; top: 50%; left: var(--pos); width: 56px; height: 20px; margin: -10px 0 0 -28px; color: #fff; opacity: .75; transition: opacity .3s; }
+.ad-quadro:hover .ad-alca, .ad-quadro.arrastando .ad-alca { opacity: 1; }
+.ad-alca svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .5)); }
+.ad-tag {
+  position: absolute; z-index: 1; top: 12px; padding: 6px 12px; border-radius: 999px;
+  font: 700 11px/1 var(--fonte-texto); letter-spacing: .18em; text-transform: uppercase;
+  background: rgb(255 255 255 / .9); color: var(--texto);
+}
+.ad-tag--antes { left: 12px; }
+.ad-tag--depois { right: 12px; background: var(--texto); color: #fff; }
+@media (max-width: 1000px) { .ad-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ad-grade .ad-quadro:nth-child(n) { transition-delay: 0s; } }
+@media (max-width: 760px) { .ad-topo { grid-template-columns: 1fr; margin-bottom: 40px; } }
+@media (max-width: 640px) { .sorrisos { padding: 80px var(--gutter) 90px; } .ad-grade { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ad-dedo svg { animation: none; } }
